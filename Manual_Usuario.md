@@ -4,8 +4,6 @@
 
 Rate&Rated es una aplicación web de citas con **verificación de identidad**, **chat con racha** y **reseñas mutuas** después de cada cita. Este manual explica los flujos principales en el orden en que los vive una persona usuaria.
 
-> **Para completar antes de entregar:** agregar una captura de pantalla en cada paso marcado con 📷 y los datos de acceso de la cuenta de prueba del entorno desplegado.
-
 ## Requisitos
 
 - Un navegador actualizado (Chrome, Edge, Firefox o Safari).
@@ -30,7 +28,7 @@ Rate&Rated es una aplicación web de citas con **verificación de identidad**, *
 1. Entra a **Crear cuenta**.
 2. Escribe tu correo y una contraseña de **al menos 8 caracteres**.
 3. Marca la aceptación del **aviso de privacidad** y de los **términos de servicio**. Son obligatorias y se registran por separado.
-4. Pulsa **Crear cuenta**. 📷
+4. Pulsa **Crear cuenta**. 
 
 ## 2. Confirmar tu correo · `/confirmar-correo`
 
@@ -58,13 +56,13 @@ Sin identidad verificada **no puedes descubrir perfiles, chatear ni tener citas*
 2. Completa los datos que te pide el formulario (por ejemplo, fecha de nacimiento, intereses y preferencias).
 3. Para ver personas cercanas, **comparte tu ubicación aproximada**. Puedes cambiarla o borrarla después.
 4. Al terminar verás la pantalla **¡Tu perfil está listo!**.
-5. Puedes editar tu perfil en `/perfil/editar`. 📷
+5. Puedes editar tu perfil en `/perfil/editar`. 
 
 ## 6. Descubrir y hacer match · `/descubrir`
 
 - Se muestran perfiles verificados que cumplen tus preferencias de edad, distancia y género (el interés debe ser mutuo).
 - Pulsa **Me gusta** o descarta. Los perfiles que ya evaluaste no vuelven a aparecer.
-- Si **ambos** se dan Me gusta, hay **match**. Recibes un aviso en `/notificaciones`. 📷
+- Si **ambos** se dan Me gusta, hay **match**. Recibes un aviso en `/notificaciones`. 
 - Con el botón **Filtros** ajustas la **edad mínima y máxima** y la **distancia**; la edad mínima es de 18 años.
 - Cuando ya no hay más perfiles verás *Por hoy es todo*.
 
@@ -73,7 +71,7 @@ Sin identidad verificada **no puedes descubrir perfiles, chatear ni tener citas*
 1. En **Mensajes** verás *Nuevos matches* (todavía sin conversación) y tus **conversaciones**, ordenadas de la más reciente a la más antigua, con la vista previa, la hora, el contador de mensajes sin leer y un indicador si la persona está en línea.
 2. Abre una conversación y escribe. Los mensajes llegan en tiempo real; si pierdes conexión, se recuperan al volver.
 3. Puedes buscar una conversación por nombre.
-4. **Deshacer match** elimina la pareja para ambos. 📷
+4. **Deshacer match** elimina la pareja para ambos. 
 
 ## 8. La racha
 
@@ -90,7 +88,7 @@ Explora lugares para citas por categoría (cafeterías, parques, restaurantes) y
 
 1. Elige a la persona (solo aparecen habilitadas las que alcanzaron la racha mínima).
 2. Elige el **lugar**, el **día** (los próximos 7) y la **hora**, y agrega un mensaje opcional de hasta 140 caracteres.
-3. Revisa el resumen y pulsa **Enviar invitación**. Volverás al chat. 📷
+3. Revisa el resumen y pulsa **Enviar invitación**. Volverás al chat. 
 
 ## 11. Responder una invitación
 
@@ -100,7 +98,7 @@ En el chat verás la tarjeta *Invitación a cita* con la fecha, un enlace al lug
 - **Rechazar** → pasa a *Cita rechazada*.
 - **Proponer otra hora** → elige una fecha y hora **futura** y pulsa **Enviar propuesta**.
 
-Si la otra persona respondió primero, la tarjeta se actualiza sola y verás el aviso correspondiente. En `/citas` (**Mis citas**) están todas tus invitaciones y citas. 📷
+Si la otra persona respondió primero, la tarjeta se actualiza sola y verás el aviso correspondiente. En `/citas` (**Mis citas**) están todas tus invitaciones y citas. 
 
 ## 12. Verificar la asistencia · `/cita/:id/verificar`
 
@@ -121,7 +119,7 @@ Solo puedes calificar una cita cuya asistencia fue confirmada.
 1. Elige de 1 a 5 estrellas (Mala, Regular, Buena, Muy buena, Excelente).
 2. Opcionalmente, elige etiquetas (Puntual, Amable, Buena conversación, Me sentí seguro/a, etc.) y escribe un comentario de hasta 300 caracteres.
 3. **No se permiten insultos ni lenguaje ofensivo**: si el comentario los incluye, verás un aviso y no podrás enviarlo.
-4. Pulsa **Enviar reseña**. Tu reseña queda **privada** hasta que la otra persona también califique; entonces **se publican las dos a la vez**. 📷
+4. Pulsa **Enviar reseña**. Tu reseña queda **privada** hasta que la otra persona también califique; entonces **se publican las dos a la vez**. 
 5. Las reseñas **no se pueden editar ni eliminar**. Si la reseña de la otra persona trae palabras ofensivas, aparecen ocultas con asteriscos y un aviso de filtrado.
 
 ## 14. Privacidad y tus datos
