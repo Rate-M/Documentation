@@ -6,6 +6,8 @@ Cada caso tiene identificador, descripción, precondiciones, pasos, resultado es
 
 **Estados:** *Aprobado* (ejecutado el 28/11/2026 y coincide con lo esperado) · *Por confirmar* (el archivo usa `mongodb-memory-server`, que no pudo descargar su binario en el entorno aislado; debe ejecutarse en una máquina del equipo) · *Defecto conocido* (ver [Registro-de-defectos.md](./Registro-de-defectos.md)) · *Pendiente* (función aún no implementada).
 
+> **Revisión del 04/12/2026:** se volvió a ejecutar la suite sobre `main` (frontend: 249 pruebas aprobadas; backend: 239 aprobadas, 12 archivos *Por confirmar* por la descarga del binario de MongoDB). Los casos de asistencia y reseñas (`CP-CIT-06`, `CP-CIT-07`, `CP-RES-*`) ya cuentan con rutas reales en el backend y con un escenario E2E de Playwright.
+
 Rutas de las pruebas: `B:` = `ratem-backend/tests/`, `F:` = `Frontend/src/__tests__/`.
 
 ---
@@ -103,5 +105,5 @@ Rutas de las pruebas: `B:` = `ratem-backend/tests/`, `F:` = `Frontend/src/__test
 | CP-RES-04 | Filtro de palabras prohibidas al escribir | Formulario abierto | Escribir un comentario con una grosería | Se muestra el error, el botón de enviar se bloquea y no se guarda la reseña | `F:RM-103-calificar-cita.spec.ts`, `F:RM-108-filtro-modismos-mexicanos.spec.ts` | Coincide | Aprobado |
 | CP-RES-05 | Filtro con modismos mexicanos y evasiones | — | Probar groserías mexicanas con mayúsculas, acentos, números, repeticiones y plurales | Se detectan; frases legítimas (“computadora”, “reputación”, “mezcal”…) no generan falsos positivos | `F:RM-108-filtro-modismos-mexicanos.spec.ts`, `B:review-moderation.test.js` | Coincide | Aprobado |
 | CP-RES-06 | Palabras prohibidas en la reseña ajena | La otra reseña contiene groserías | Ver las reseñas publicadas | Se muestran enmascaradas (`i*****`) con el aviso “Filtrado automáticamente” | `F:RM-105-publicacion-expiracion.spec.ts` | Coincide | Aprobado |
-| CP-RES-07 | Detección de “zorra” y acentos combinados en el frontend | — | Escribir “zorra” o “cabrón” | Deben bloquearse (el backend ya lo hace) | `F:RM-108-filtro-modismos-mexicanos.spec.ts` (`it.fails`) | El frontend no lo detecta | Defecto conocido (D-01, D-02) |
-| CP-RES-08 | Ventana de 7 días para calificar | Cita realizada | Calificar dentro y después de 7 días | Dentro de 7 días se permite; después se rechaza | `F:RM-103-calificar-cita.spec.ts`, `F:RM-105-publicacion-expiracion.spec.ts` (`it.todo`) | No implementado | Pendiente (D-05) |
+| CP-RES-07 | Detección de “zorra” y acentos combinados en el frontend | — | Escribir “zorra” o “cabrón” | Deben bloquearse (el backend ya lo hace) | `F:RM-108-filtro-modismos-mexicanos.spec.ts` (`it.fails`) | El frontend no lo detecta | Aprobado (D-01 y D-02 corregidos el 04/12) |
+| CP-RES-08 | Ventana de 7 días para calificar | Cita realizada | Calificar dentro y después de 7 días | Dentro de 7 días se permite; después se rechaza | `F:RM-103-calificar-cita.spec.ts`, `F:RM-105-publicacion-expiracion.spec.ts` (`it.todo`) | No implementado | Por revisar: la ventana de 7 días ya existe en el backend (D-05), pero no tiene prueba automatizada |

@@ -41,9 +41,9 @@ Reportes y bloqueos entre usuarios, moderación avanzada, pruebas de carga y ren
 | Integración (tiempo real) | Validar el chat por Socket.io: entrega, reconexión y límites | Jest, socket.io-client | `chat-socket.test.js`, `chat-concurrency-reconnection.test.js` |
 | Funcionales | Recorrer los casos de uso principales contra la aplicación en ejecución | Manual guiado por los casos de [Casos-de-prueba.md](./Casos-de-prueba.md) | Entorno de desarrollo con MongoDB Atlas |
 | Seguridad | Autenticación, autorización, protección de rutas, tokens, limitación de intentos | Jest + revisión manual (ver [Seguridad.md](../Seguridad.md)) | `ratem-backend/tests` |
-| Regresión | Repetir toda la batería antes de cada merge a `main` | `npm test` / `npx vitest run` | Local y, cuando exista, CI |
+| Regresión | Repetir toda la batería antes de cada merge a `main` | `npm test` / `npx vitest run` | Local y en integración continua (GitHub Actions, `.github/workflows/ci.yml`); cada merge a `main` despliega a producción por SSH tras pasar las pruebas |
 
-**Pruebas end-to-end (E2E).** Los recorridos completos de usuario se ejecutan de forma manual con los casos funcionales. La automatización con una herramienta de navegador (Playwright o Cypress) queda registrada como mejora futura.
+**Pruebas end-to-end (E2E).** El frontend incluye Playwright (`e2e/ratem.pw.ts`, `playwright.config.ts`) con cuatro escenarios: *soporte aprueba una solicitud y habilita el acceso al perfil*, *dos personas registran asistencia GPS y publican sus reseñas*, *el catálogo permite buscar un lugar lejano y elegirlo para una cita* y *Soporte comprueba el marcador y publica un lugar con fotos*. Los demás recorridos (registro, recuperación de contraseña, rutas protegidas, descubrimiento y chat) se ejecutan de forma manual con los casos funcionales y quedan como ampliación de la suite E2E. **Brecha frente a la rúbrica de la Unidad 4:** los escenarios que la rúbrica menciona de forma explícita (autenticación y recuperación de contraseña, rutas seguras) aún no están automatizados. Los escenarios propuestos son: (1) registro, confirmación de correo, inicio y cierre de sesión; (2) solicitud de recuperación, cambio de contraseña con el enlace y nuevo inicio de sesión; (3) intento de abrir una ruta protegida sin sesión, que debe redirigir al inicio de sesión. Además, el flujo de integración continua todavía no ejecuta los E2E.
 
 ## 4. Entornos
 
@@ -87,27 +87,28 @@ Las pruebas automatizadas no se conectan a Atlas: nunca modifican datos reales.
 | 04/12/2026 | Regresión completa y Sprint Review (hito H5) |
 | Sprint 6 (07/12 – 18/12/2026) | Cobertura adicional, moderación avanzada y piloto con usuarios de prueba (hito H6) |
 
-## 8. Estado actual (28/11/2026)
+## 8. Estado actual (04/12/2026, 16:30)
 
 | Pila | Archivos de prueba | Pruebas definidas | Observaciones |
 |---|---|---|---|
-| Backend (Jest) | 26 | 276 | En la ejecución del 28/11 en un entorno aislado pasaron 229 pruebas (19 archivos). Las 47 restantes, en 7 archivos, usan `mongodb-memory-server`, que necesita descargar un binario de MongoDB: deben confirmarse en una máquina con internet. |
-| Frontend (Vitest) | 20 | 246 aprobadas, 2 fallos esperados y 4 pendientes | Los 2 *fallos esperados* y las 4 pruebas pendientes corresponden a defectos y funciones aún no implementadas (ver defectos D-01, D-02, D-05) |
+| Backend (Jest) | 33 | 303 | Ejecución del 04/12 sobre `main` (`c2c80dc`) en un entorno aislado: 240 pruebas aprobadas (20 archivos). Las 63 restantes, en 13 archivos (incluido el nuevo `auth-totp.test.js`), usan `mongodb-memory-server`, que necesita descargar un binario de MongoDB y no pudo hacerlo en ese entorno: deben confirmarse con el resultado de la integración continua o en una máquina con internet. `npm ci` ya funciona (D-03). |
+| Frontend (Vitest) | 23 | 252 aprobadas y 4 pendientes (256) | Ejecución del 04/12 sobre `main` (`98c8fe1`), sin fallos. D-01 y D-02 se corrigieron; las 4 pruebas pendientes (`it.todo`) corresponden a la expiración de reseñas (D-05). |
+| E2E (Playwright) | 1 | 4 escenarios | Definidos en `e2e/ratem.pw.ts`; no se ejecutaron en el entorno aislado. |
 
-> **Completar antes de entregar:** pegar aquí el resultado de `npm test` (backend) y `npx vitest run` (frontend) ejecutados por el equipo, con fecha y captura.
+> **Completar antes de entregar:** pegar aquí una captura de la última ejecución verde de la integración continua (pestaña *Actions* de cada repositorio) y del reporte de cobertura de Jest, que se publica como artefacto `cobertura-jest`.
 
 ## 9. Cómo ejecutar las pruebas
 
 ```bash
 # Backend (ratem-backend)
 npm install
-npm test                     
-npx jest tests/auth-login.test.js   
+npm test                      # Jest con reporte de cobertura (carpeta coverage/)
+npx jest tests/auth-login.test.js   # un solo archivo
 
 # Frontend (Frontend)
 npm install
-npx vitest run               
-npx vitest run src/__tests__/RM-108-filtro-modismos-mexicanos.spec.ts   #ejemplo de un solo archivo
+npx vitest run                # todas las pruebas
+npx vitest run src/__tests__/RM-108-filtro-modismos-mexicanos.spec.ts   # un solo archivo
 ```
 
 Cobertura del frontend (opcional): `npm i -D @vitest/coverage-v8` y luego `npx vitest run --coverage`.
@@ -123,4 +124,4 @@ Para cada ejecución se guarda: captura de la terminal con el resumen (`Test Sui
 | La verificación de identidad depende de un proveedor externo (Didit) | Se prueba con proveedor simulado; el servicio es intercambiable (`KYC_PROVIDER`) |
 | La geolocalización es difícil de probar de forma automática | Escenarios simulados (ambos en el lugar, sin señal, lejos, tarde) y confirmación manual como alternativa |
 | Pocos usuarios reales para validar reseñas y rachas | Datos de ejemplo y piloto cerrado en el Sprint 6 |
-| Las pruebas con base en memoria dependen de descargar un binario | Documentar el requisito y dejar fijada la versión de MongoDB en CI cuando se implemente |
+| Las pruebas con base en memoria dependen de descargar un binario | La integración continua de GitHub (Ubuntu con internet) las ejecuta; en entornos sin acceso a `fastdl.mongodb.org` deben correrse en otra máquina |
